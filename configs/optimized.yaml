@@ -1,0 +1,157 @@
+# Data configuration - PRECISION OPTIMIZED
+data:
+  bbox: [77.5, 12.9, 77.8, 13.2]
+  resolution: 100
+  grid_size: [128, 128]
+  train_test_split: 0.8
+  # Ultra-aggressive class balancing
+  class_weights: [1.0, 6.0]  # Extreme weight for flood pixels
+
+# Model architecture - LEAN AND EFFICIENT
+model:
+  diffusion_steps: 250    # Slightly reduced for faster training
+  hidden_dims: [64, 128, 256, 512]  
+  condition_dim: 512      
+  learning_rate: 0.00012  # Higher for faster convergence
+  beta_schedule: "cosine"
+  
+  # Essential attention only
+  use_attention: true
+  attention_heads: 8
+  
+  # Focused conditioning
+  condition_fusion: "cross_attention" 
+  condition_dropout: 0.2  # Higher dropout for regularization
+  
+  # Critical architecture
+  use_residual_blocks: true
+  use_group_norm: true
+
+# Training parameters - PRECISION TIMED
+training:
+  batch_size: 8          
+  epochs: 175            # Target epochs
+  validation_split: 0.15 
+  save_interval: 8       # More frequent saves
+  early_stopping_patience: 20  # Tighter patience
+  
+  # Ultra-aggressive loss for under-prediction
+  loss_type: "focal_hybrid"
+  flood_weight: 5.0      # Extreme emphasis on flood pixels
+  use_focal_loss: true   
+  focal_alpha: 0.65      # Heavy focus on flood class
+  focal_gamma: 3.5       # Very high for hard examples
+  
+  # Optimized convergence
+  optimizer: "AdamW"
+  weight_decay: 0.02     
+  gradient_clip: 1.0     
+  
+  # Fast learning rate schedule
+  lr_scheduler: "cosine_annealing"
+  warmup_epochs: 8       # Shorter warmup
+  min_lr: 0.000015      
+
+# Data augmentation - TARGETED
+augmentation:
+  enabled: true
+  rotation_range: 15
+  flip_horizontal: true
+  flip_vertical: true
+  brightness_range: [0.85, 1.15]
+  contrast_range: [0.9, 1.1]
+  elastic_alpha: 50      
+  elastic_sigma: 5
+  
+  # Critical flood augmentations only
+  simulate_rainfall: true
+  rainfall_intensity_range: [0.8, 1.3]
+  noise_injection: true
+  
+  # Light advanced augmentations
+  mixup_alpha: 0.05      # Very light mixup
+
+# Diffusion settings - CONVERGENCE FOCUSED
+diffusion:
+  loss_weighting: "snr"  
+  min_snr_gamma: 0.5     
+  
+  # Strong conditional guidance
+  guidance_scale: 3.0    
+  classifier_free_guidance: true
+  cond_drop_rate: 0.2    # Higher for better generalization
+  
+  # Efficient sampling
+  sampler: "ddim"        
+  steps_ratio: 0.12      # 30 steps for sampling
+
+# Progressive training - OPTIMIZED FOR 175 EPOCHS
+progressive_training:
+  enabled: true
+  start_steps: 150       # Start high for fast quality
+  step_increment: 50     
+  phase_epochs: 25       
+  final_steps: 250       # Reach full steps by epoch 125
+
+# Training phases - PRECISION SCHEDULED
+training_phases:
+  phase_1:  # Epochs 1-60 - Aggressive flood learning
+    learning_rate: 0.00015
+    flood_weight: 8.0
+    focal_gamma: 4.0
+    
+  phase_2:  # Epochs 61-125 - Quality building
+    learning_rate: 0.0001
+    flood_weight: 5.0
+    focal_gamma: 3.0
+    
+  phase_3:  # Epochs 126-175 - Fine-tuning
+    learning_rate: 0.00006
+    flood_weight: 3.0
+    focal_gamma: 2.0
+
+# Monitoring - ACTIONABLE METRICS
+monitoring:
+  track_flood_iou: true
+  track_area_bias: true
+  flood_threshold: 0.15   # Very low for early detection
+  save_samples_interval: 4  # Frequent visual feedback
+  
+  # Direct flood-focused early stopping
+  early_stopping_metric: "flood_iou"
+  min_flood_iou_improvement: 0.015  # Require meaningful improvement
+  
+  # Critical metrics only
+  track_grad_norms: true
+
+# Evaluation - RAPID FEEDBACK
+evaluation:
+  num_samples: 8         # Faster evaluation
+  risk_thresholds: [0.1, 0.3, 0.5, 0.7]
+  metrics: ["iou", "f1", "precision", "recall"]
+  
+  evaluate_flood_edges: true
+
+# Performance - MAXIMUM EFFICIENCY
+performance:
+  gradient_checkpointing: true
+  mixed_precision: true
+  channels_last: true
+  
+  num_workers: 2
+  pin_memory: true
+
+# Critical checkpoints
+critical_checkpoints:
+  - epoch: 50   # Early quality check
+  - epoch: 100  # Mid-training assessment
+  - epoch: 140  # Pre-fine-tuning
+  - epoch: 175  # Final model
+
+# Paths
+paths:
+  data_dir: "data/processed"
+  checkpoint_dir: "checkpoints_175epochs"
+  output_dir: "outputs_175epochs" 
+  log_dir: "runs/175epochs"
+  sample_dir: "samples_175epochs"

@@ -1,0 +1,33 @@
+# Data configuration
+data:
+  bbox: [77.5, 12.9, 77.8, 13.2]
+  resolution: 100
+  grid_size: [128, 128]  # HALF RESOLUTION - BIGGEST IMPACT
+  train_test_split: 0.8
+
+# Model architecture - OPTIMIZED
+model:
+  diffusion_steps: 100    # REDUCE from 1000
+  hidden_dims: [32, 64, 128]  # SMALLER MODEL
+  condition_dim: 128
+  learning_rate: 0.0001
+  beta_schedule: "linear"  # Simpler schedule
+
+# Training parameters - OPTIMIZED  
+training:
+  batch_size: 8
+  epochs: 100             # REDUCE epochs
+  validation_split: 0.2
+  save_interval: 20
+  early_stopping_patience: 15
+
+# Evaluation settings
+evaluation:
+  num_samples: 5         # Fewer samples for eval
+  risk_thresholds: [0.3, 0.7]
+
+paths:
+  data_dir: "data/processed"
+  checkpoint_dir: "checkpoints_fast"
+  output_dir: "outputs_fast" 
+  log_dir: "runs/fast"

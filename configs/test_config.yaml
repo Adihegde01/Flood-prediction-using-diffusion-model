@@ -1,0 +1,35 @@
+# Data configuration
+data:
+  bbox: [77.5, 12.9, 77.8, 13.2]
+  resolution: 100
+  grid_size: [256, 256]
+  train_test_split: 0.8
+
+# Model architecture - REDUCED FOR TESTING
+model:
+  diffusion_steps: 100    # REDUCED from 1000 to 100 (10x faster)
+  hidden_dims: [64, 128, 256]
+  condition_dim: 256
+  learning_rate: 0.0001
+  beta_schedule: "cosine"
+
+# Training parameters - REDUCED FOR TESTING
+training:
+  batch_size: 8          # REDUCED from 16 to 8
+  epochs: 50             # REDUCED from 1000 to 50
+  validation_split: 0.2
+  save_interval: 10      # Save more frequently
+  early_stopping_patience: 10
+
+# Evaluation settings
+evaluation:
+  num_samples: 10        # REDUCED from 20 to 10
+  risk_thresholds: [0.3, 0.7]
+  metrics: ['brier_score', 'auc_roc', 'csi', 'pod', 'far']
+
+# Paths configuration
+paths:
+  data_dir: "data/processed"
+  checkpoint_dir: "checkpoints_test"  # Separate folder for test
+  output_dir: "outputs_test"
+  log_dir: "runs/flood_diffusion_test"
